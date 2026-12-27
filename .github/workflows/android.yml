@@ -13,6 +13,11 @@ on:
   schedule:
     - cron: "41 */6 * * *"
   workflow_dispatch:
+    inputs:
+      skip_install_check:
+        description: "Skip the local Minecraft installation check for this personal APK"
+        type: boolean
+        default: false
 
 concurrency:
   group: android-${{ github.event.pull_request.number || github.ref }}
@@ -54,6 +59,7 @@ jobs:
     env:
       # Parallel codegen without LTO keeps this build affordable; releases use `release`.
       CINNABAR_ANDROID_PROFILE: play
+      CINNABAR_ANDROID_SKIP_INSTALL_CHECK: ${{ inputs.skip_install_check && '1' || '0' }}
       CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@v6

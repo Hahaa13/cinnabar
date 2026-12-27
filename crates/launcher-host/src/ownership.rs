@@ -108,10 +108,17 @@ fn atlas_os() -> bool {
     .any(|value| policy::is_atlas_os_marker(&value))
 }
 
-/// One look at this device's Google Play and, where Play keeps the source, its Minecraft install.
+/// Personal builds can omit the store source in both Android activities.
 #[cfg(target_os = "android")]
 #[must_use]
 pub fn probe_local() -> LocalProbe {
+    if option_env!("CINNABAR_ANDROID_SKIP_INSTALL_CHECK") == Some("1") {
+        return LocalProbe {
+            store_usable: false,
+            install: policy::LocalInstall::NotFound,
+            store_app: None,
+        };
+    }
     android::probe()
 }
 
@@ -120,7 +127,7 @@ pub fn probe_local() -> LocalProbe {
 #[must_use]
 pub const fn probe_local() -> LocalProbe {
     LocalProbe {
-        store_usable: false,
+        store_usable: true,
         install: policy::LocalInstall::NotFound,
         store_app: None,
     }
