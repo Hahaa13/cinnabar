@@ -120,7 +120,7 @@ pub fn probe_local() -> LocalProbe {
 #[must_use]
 pub const fn probe_local() -> LocalProbe {
     LocalProbe {
-        store_usable: true,
+        store_usable: false,
         install: policy::LocalInstall::NotFound,
         store_app: None,
     }
